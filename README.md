@@ -30,3 +30,9 @@ Avant le premier lancement, crée les fichiers `.env` à partir des fichiers `.e
 ## Rôles
 - **Étudiant** : consulte les événements, s'inscrit et se désinscrit, consulte les ateliers et son adhésion, donne des avis et modifie son profil.
 - **Admin** : gère les membres, les adhésions, les événements, les ateliers et les avis.
+
+
+## Liens en ligne
+- Frontend (Vercel) : https://student-club-tan.vercel.app
+- API (Render) : https://student-club-api-zks6.onrender.com
+- Sonde santé : https://student-club-api-zks6.onrender.com/api/health
