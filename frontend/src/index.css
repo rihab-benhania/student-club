@@ -1,0 +1,292 @@
+/* ===== Styles globaux du Student Club (thème Bordeaux / Rose) ===== */
+
+/* Variables CSS : les couleurs sont définies une seule fois ici */
+:root {
+  --color-bordeaux: #780000;
+  --color-pink: #FBB1BD;
+  --gradient-main: linear-gradient(135deg, #780000, #FBB1BD);
+  --color-background: #FFF8F8;
+  --color-white: #FFFFFF;
+  --color-text: #333333;
+
+  /* Couleurs complémentaires (dérivées du thème) */
+  --color-pink-light: #FDE4E8;
+  --color-text-light: #6B5B5E;
+  --color-success: #2E7D32;
+  --color-success-bg: #E8F5E9;
+  --color-error: #B00020;
+  --color-error-bg: #FDECEE;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(120, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-bordeaux);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+/* ===== Boutons ===== */
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-small,
+.btn-danger {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Bouton principal : bordeaux, rose clair au survol */
+.btn-primary {
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
+  padding: 10px 18px;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-pink);
+  color: var(--color-bordeaux);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Bouton secondaire : rose clair avec texte bordeaux */
+.btn-secondary {
+  background-color: var(--color-pink);
+  color: var(--color-bordeaux);
+  padding: 10px 18px;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
+}
+
+/* Bouton blanc (utilisé sur le dégradé de l'accueil) */
+.btn-light {
+  background-color: var(--color-white);
+  color: var(--color-bordeaux);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+  padding: 8px 18px;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-white);
+  color: var(--color-bordeaux);
+}
+
+.btn-small {
+  background-color: var(--color-pink-light);
+  color: var(--color-bordeaux);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.btn-small:hover {
+  background-color: var(--color-pink);
+}
+
+.btn-danger {
+  background-color: var(--color-error);
+  color: var(--color-white);
+  padding: 10px 18px;
+}
+
+.btn-small.btn-danger {
+  padding: 6px 12px;
+}
+
+.btn-danger:hover {
+  background-color: var(--color-bordeaux);
+}
+
+/* ===== Formulaires ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--color-white);
+  border: 1px solid var(--color-pink);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.form-small {
+  background: var(--color-background);
+  margin-bottom: 16px;
+}
+
+.form-title {
+  color: var(--color-bordeaux);
+  margin-bottom: 6px;
+}
+
+.form label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-bordeaux);
+  margin-top: 4px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-pink);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-bordeaux);
+  box-shadow: 0 0 0 3px var(--color-pink-light);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.form-actions select {
+  width: auto;
+}
+
+.form-actions.center {
+  justify-content: center;
+}
+
+/* ===== Messages de succès et d'erreur ===== */
+.message {
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  border-left: 5px solid;
+}
+
+.message-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.message-error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* ===== Textes communs ===== */
+.page-title {
+  color: var(--color-bordeaux);
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  color: var(--color-bordeaux);
+  font-size: 1.1rem;
+  margin: 18px 0 10px;
+}
+
+.text {
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.list {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.loading,
+.empty,
+.hint {
+  color: var(--color-text-light);
+  font-style: italic;
+  margin: 12px 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--color-pink-light);
+  color: var(--color-bordeaux);
+}
+
+.badge-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge-admin {
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
+}
+
+.stars {
+  color: var(--color-bordeaux);
+  letter-spacing: 2px;
+}
